@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&family=JetBrains+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#experience">Skip to content</a>
@@ -110,8 +110,27 @@
 
 <section class="band white" id="experience">
   <h2>Experience</h2>
-  <p class="role"><b>Software Engineer, Wafi Solutions</b>, Dhaka. December 2024 to present, joined as Jr. Software Engineer. I have worked on four products.</p>
-  <article class="job">
+  <div class="job first">
+    <div>
+      <h3>Software Engineer</h3>
+      <p>Wafi Solutions, Dhaka</p>
+      <p class="muted">December 2024 to present</p>
+      <p class="muted">Joined as Jr. Software Engineer</p>
+    </div>
+    <div class="did">
+      <p>I work across the full stack: domain model, API, database, Angular frontend and deployment. In two years I have worked on four products, for smart buildings, hotels, visitor management and workplaces.</p>
+      <p>My focus is on the hard parts: performance on large data, correct results under parallel requests, and background work that can fail and recover safely.</p>
+    </div>
+  </div>
+  <h3 class="measured">Smart building platform: response times before and after my work</h3>
+  <div class="bars" id="bars"></div>
+  <p class="note">Server times measured on test environments. The list page used about 1 million records and message search about 920,000 messages. <button class="again" id="race" type="button">Play again</button></p>
+</section>
+
+<section class="band pale" id="projects">
+  <h2>Projects</h2>
+  <p class="sub">The products I have worked on at Wafi Solutions. The code belongs to the company, so I leave out client names and private details.</p>
+  <article class="job first">
     <div>
       <h3>Smart building SaaS platform</h3>
       <p class="muted">July 2026 to present</p>
@@ -155,49 +174,6 @@
     <ul class="did">
       <li><b>Features.</b> Contributed to booking approvals, visitor records, catering orders and Active Directory user management.</li>
     </ul>
-  </article>
-  <h3 class="measured">Smart building platform: response times before and after my work</h3>
-  <div class="bars" id="bars"></div>
-  <p class="note">Server times measured on test environments. The list page used about 1 million records and message search about 920,000 messages. <button class="again" id="race" type="button">Play again</button></p>
-</section>
-
-<section class="band pale" id="projects">
-  <h2>Projects</h2>
-  <p class="sub">Personal projects from my own GitHub. My work at Wafi Solutions belongs to the company, so I describe it in the case studies without private details.</p>
-  <article class="project">
-    <figure><img src="image/devtrack.webp" width="1200" height="792" alt="Weekly activity report made by DevTrack, with active time, commits and a breakdown by project" loading="lazy"><figcaption>A weekly report made by the app, with demo data</figcaption></figure>
-    <div>
-      <h3>DevTrack</h3>
-      <p>A Windows app that shows where coding time really goes. It watches Git repositories, separates active time from idle time, and creates reports in PDF, Excel and CSV. All data stays on the computer.</p>
-      <p>The code follows Clean Architecture, and tests enforce the dependency rule. More than 110 tests cover it, including PostgreSQL tests that run in containers.</p>
-      <ul class="tags"><li>.NET 10</li><li>WPF</li><li>EF Core</li><li>PostgreSQL</li><li>LibGit2Sharp</li><li>QuestPDF</li></ul>
-      <p class="muted">Private repository</p>
-    </div>
-  </article>
-  <article class="project">
-    <figure><img src="image/loadtest.webp" width="1200" height="792" alt="Comparison report from the load test console, showing which APIs became faster between two runs" loading="lazy"><figcaption>A comparison of two runs against a demo API</figcaption></figure>
-    <div>
-      <h3>API Load Test Console</h3>
-      <p>A local web console for k6. It reads an OpenAPI document, tests every GET endpoint with virtual users, and compares any two runs to show which APIs became faster or slower.</p>
-      <p>It has no npm dependencies. Logins are stored outside the project and never reach the logs. An end-to-end test runs the real k6 against a mock API.</p>
-      <ul class="tags"><li>Node.js</li><li>JavaScript</li><li>k6</li><li>OpenAPI</li><li>OAuth 2.0</li></ul>
-      <p class="muted">Private repository</p>
-    </div>
-  </article>
-  <article class="project" id="find">
-    <div class="map"><svg id="plan" role="img" aria-label="Demo floor plan showing the shortest route between two rooms"></svg></div>
-    <div>
-      <h3>Indoor Route Finder</h3>
-      <p>A live demo of Dijkstra's algorithm, written in plain JavaScript and SVG. Pick two rooms, or tap one on the map. Close the west passage to force a new route.</p>
-      <form class="route" id="route" autocomplete="off">
-        <label>From <select id="from"></select></label>
-        <label>To <select id="to"></select></label>
-        <label class="check"><input type="checkbox" id="closed"> Close the west passage</label>
-      </form>
-      <p class="result" id="result" aria-live="polite"></p>
-      <ul class="tags"><li>JavaScript</li><li>SVG</li><li>Graph algorithms</li></ul>
-      <p><a href="https://github.com/Miran31/Miran31.github.io">Source code on GitHub</a></p>
-    </div>
   </article>
 </section>
 
@@ -278,6 +254,25 @@ foreach (var channel in enabledChannels)
   <p class="note">The code samples are simplified examples of the technique, not production code.</p>
 </section>
 
+<section class="band pale" id="demo">
+  <h2>Live demo</h2>
+  <article class="project" id="find">
+    <div class="map"><svg id="plan" role="img" aria-label="Demo floor plan showing the shortest route between two rooms"></svg></div>
+    <div>
+      <h3>Indoor Route Finder</h3>
+      <p>A live demo of Dijkstra's algorithm, written in plain JavaScript and SVG. Pick two rooms, or tap one on the map. Close the west passage to force a new route.</p>
+      <form class="route" id="route" autocomplete="off">
+        <label>From <select id="from"></select></label>
+        <label>To <select id="to"></select></label>
+        <label class="check"><input type="checkbox" id="closed"> Close the west passage</label>
+      </form>
+      <p class="result" id="result" aria-live="polite"></p>
+      <ul class="tags"><li>JavaScript</li><li>SVG</li><li>Graph algorithms</li></ul>
+      <p><a href="https://github.com/Miran31/Miran31.github.io">Source code on GitHub</a></p>
+    </div>
+  </article>
+</section>
+
 <section class="band white" id="skills">
   <h2>Skills</h2>
   <dl class="skills" id="skillList"></dl>
@@ -331,6 +326,6 @@ foreach (var channel in enabledChannels)
 </main>
 
 <footer class="band foot"><p>Ashikur Rahman Miran, Dhaka, Bangladesh</p><a href="#home">Back to top</a></footer>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

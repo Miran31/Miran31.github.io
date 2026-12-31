@@ -36,7 +36,7 @@ function go(n, focus) {
 $('home').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go, !b.closest('.rail')); });
 $('home').addEventListener('keydown', e => { if (e.key === 'Escape' && layer) go(0, true); });
 const fonts = Promise.race([document.fonts.load('600 72px Archivo'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
-Promise.all([import('./scene.js?v=4'), fonts]).then(([m]) => m).then(m => { window.system = m.start($('scene'), currentStep); $('home').classList.add('live'); }).catch(e => console.warn('3D view is not available', e));
+Promise.all([import('./scene.js?v=5'), fonts]).then(([m]) => m).then(m => { window.system = m.start($('scene'), currentStep); $('home').classList.add('live'); }).catch(e => console.warn('3D view is not available', e));
 
 const skills = {
   'Languages': 'C#, TypeScript, JavaScript, SQL, Python, C++',
