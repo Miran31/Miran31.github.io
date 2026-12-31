@@ -21,8 +21,8 @@ $('race').addEventListener('click', race);
 const raceWatch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { race(); raceWatch.disconnect(); } }, { threshold: .4 });
 raceWatch.observe($('bars'));
 
-/* ---------- 3D building ---------- */
-const steps = [...document.querySelectorAll('.step')], liftLinks = [...$('lift').children];
+/* ---------- 3D system ---------- */
+const steps = [...document.querySelectorAll('.step')], railLinks = [...$('rail').children];
 /* Scroll position as a step number: a step is reached when its text is in the middle of the stage */
 function currentStep() {
   const phone = innerWidth < 820, line = phone ? innerHeight - 20 : innerHeight / 2 + 32;
@@ -33,27 +33,29 @@ function currentStep() {
   if (at === marks.length - 1) return at;
   return at + Math.min(1, Math.max(0, -marks[at] / (marks[at + 1] - marks[at])));
 }
-function showLift() {
+function showRail() {
   const n = String(Math.round(currentStep()));
-  $('lift').classList.toggle('on', n !== '0');
-  for (const a of liftLinks) a.dataset.steps.split(' ').includes(n) ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current');
+  $('rail').classList.toggle('on', n !== '0');
+  for (const a of railLinks) a.dataset.step === n ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current');
 }
-addEventListener('scroll', showLift, { passive: true }); addEventListener('resize', showLift); showLift();
+addEventListener('scroll', showRail, { passive: true }); addEventListener('resize', showRail); showRail();
 document.addEventListener('click', e => {
-  const link = e.target.closest('a[href^="#floor-"]'); if (!link) return;
+  const link = e.target.closest('a[href^="#layer-"]'); if (!link) return;
   const s = document.querySelector(link.hash).getBoundingClientRect(); e.preventDefault();
   const top = innerWidth < 820 ? s.bottom - innerHeight : s.top + s.height / 2 - innerHeight / 2 - 32;
   scrollTo({ top: scrollY + top + 1, behavior: still.matches ? 'auto' : 'smooth' });
 });
-import('./scene.js').then(m => { window.building = m.start($('scene'), currentStep); $('stage').classList.add('live'); }).catch(e => console.warn('3D view is not available', e));
+const fonts = Promise.race([document.fonts.load('600 72px Archivo'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+Promise.all([import('./scene.js?v=3'), fonts]).then(([m]) => m).then(m => { window.system = m.start($('scene'), currentStep); $('stage').classList.add('live'); }).catch(e => console.warn('3D view is not available', e));
 
 const skills = {
-  'Programming': 'C#, TypeScript, JavaScript, SQL, Python, C++',
-  'Backend': 'ASP.NET Core Web API, .NET 10, ABP Framework, Entity Framework Core, SignalR, Hangfire, RabbitMQ, Django',
-  'Frontend': 'Angular 21, RxJS, HTML5, CSS3/SCSS, Bootstrap, three.js',
-  'Database and cache': 'PostgreSQL, SQL Server, MySQL, Redis, query and index optimization',
-  'Architecture and security': 'Domain-Driven Design, modular monolith, multi-tenancy, REST, OAuth 2.0, OpenID Connect, role-based access control',
-  'DevOps and testing': 'Docker, Helm, GitHub Actions, Nginx, Git, xUnit, Postman',
+  'Languages': 'C#, TypeScript, JavaScript, SQL, Python, C++',
+  'Backend': 'ASP.NET Core, .NET 10, ABP Framework, Entity Framework Core, REST API design, SignalR, RabbitMQ, Hangfire',
+  'Frontend': 'Angular 21, RxJS, three.js (WebGL), HTML5, SCSS, Bootstrap, localization and RTL',
+  'Architecture': 'Domain-Driven Design, modular monolith, multi-tenancy, event-driven design, adapter pattern, SOLID',
+  'Data and performance': 'PostgreSQL, SQL Server, MySQL, Redis, index design, query tuning, multi-level caching, concurrency control',
+  'Security': 'OAuth 2.0, OpenID Connect, role-based and permission-based access control, tenant data isolation, rate limiting',
+  'DevOps and quality': 'Docker, Helm, GitHub Actions (CI/CD), Nginx, Git, xUnit, integration testing, Postman',
   'AI tools': 'AI-assisted development with Claude Code'
 };
 $('skillList').innerHTML = Object.entries(skills).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
@@ -110,19 +112,19 @@ function draw(animate) {
   const { path, length } = dijkstra(buildGraph(closed.checked), from.value, to.value);
   const box = ([name, x, y, w, d]) => {
     const [cx, cy] = iso(x + w / 2, y + d / 2, HIGH), X = x + w, Y = y + d;
-    const roof = name === to.value ? '#ff9d94' : name === from.value ? '#bcd3ff' : '#fff';
+    const roof = name === to.value ? '#ffb899' : name === from.value ? '#c3c7ff' : '#fff';
     return `<g class="room" data-room="${name}"><polygon points="${pts([[x, Y, HIGH], [X, Y, HIGH], [X, Y], [x, Y]])}" fill="#b9b9b9"/><polygon points="${pts([[X, y, HIGH], [X, Y, HIGH], [X, Y], [X, y]])}" fill="#8b8b8b"/><polygon class="roof" points="${pts([[x, y, HIGH], [X, y, HIGH], [X, Y, HIGH], [x, Y, HIGH]])}" fill="${roof}"/><text x="${cx}" y="${cy + size * .35}" font-size="${size}">${name}</text></g>`;
   };
   const m = 3, a = -m, b = 120 + m, c = 80 + m;
   const line = pts(path), [sx, sy] = iso(...path[0]), [ex, ey] = iso(...path.at(-1));
   const goal = rooms.find(r => r[0] === to.value), [px, cy] = iso(goal[1] + goal[3] / 2, goal[2] + goal[4] / 2, HIGH), py = cy - size * .6;
   const bar = closed.checked ? `<polygon points="${pts([[35, 38, 5], [45, 38, 5], [45, 38, 1], [35, 38, 1]])}" fill="#e4002b"/>` : '';
-  plan.innerHTML = `<polygon points="${pts([[a + 5, c + 5, -5], [b + 5, c + 5, -5], [b + 5, a + 5, -5], [a + 5, a + 5, -5]])}" fill="#d9b400"/>
+  plan.innerHTML = `<polygon points="${pts([[a + 5, c + 5, -5], [b + 5, c + 5, -5], [b + 5, a + 5, -5], [a + 5, a + 5, -5]])}" fill="#d8430f"/>
     <polygon points="${pts([[a, c], [b, c], [b, c, -3], [a, c, -3]])}" fill="#3a3a3a"/><polygon points="${pts([[b, a], [b, c], [b, c, -3], [b, a, -3]])}" fill="#000"/>
     <polygon points="${pts([[a, a], [b, a], [b, c], [a, c]])}" fill="#141414"/>${rooms.map(box).join('')}${bar}
-    <polyline class="path" points="${line}"/><circle cx="${sx}" cy="${sy}" r="2.200" fill="#bcd3ff" stroke="#141414" stroke-width=".8"/>
-    <circle cx="${ex}" cy="${ey}" r="1.8" fill="#e4002b" stroke="#fff" stroke-width=".7"/>
-    <path d="M${px} ${py}l-3.200-6a3.700 3.700 0 1 1 6.400 0z" fill="#e4002b" stroke="#fff" stroke-width=".8"/>`;
+    <polyline class="path" points="${line}"/><circle cx="${sx}" cy="${sy}" r="2.200" fill="#c3c7ff" stroke="#141414" stroke-width=".8"/>
+    <circle cx="${ex}" cy="${ey}" r="1.8" fill="#111214" stroke="#fff" stroke-width=".7"/>
+    <path d="M${px} ${py}l-3.200-6a3.700 3.700 0 1 1 6.400 0z" fill="#111214" stroke="#fff" stroke-width=".8"/>`;
   const metres = Math.round(length * .8);
   $('result').textContent = from.value === to.value ? 'You are already there.' : `${from.value} to ${to.value}: ${metres} m, about ${Math.max(1, Math.round(metres / 78))} min walk`;
   const p = plan.querySelector('.path');
