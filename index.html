@@ -12,15 +12,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<a class="skip" href="#work">Skip to content</a>
+<a class="skip" href="#floor-1">Skip to content</a>
 
 <header class="band top">
   <a class="brand" href="#home">Miran</a>
   <nav aria-label="Main">
-    <a href="#work">Work</a>
+    <a href="#floor-1">Work</a>
     <a href="#skills">Skills</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
@@ -28,38 +28,114 @@
 </header>
 
 <main>
-<section class="band hero" id="home">
-  <div class="intro">
-    <h1>Ashikur Rahman Miran</h1>
-    <p class="lead">Software engineer in Dhaka. I build multi-tenant SaaS products from database to browser, with .NET, ABP Framework and Angular.</p>
-    <p class="actions">
-      <a class="btn" href="Ashikur_Rahman_Miran_CV.pdf" download>Download CV</a>
-      <a class="btn line" href="#contact">Contact me</a>
-    </p>
+<section class="story" id="home">
+  <div class="stage" id="stage">
+    <img id="poster" src="image/building.webp" width="1100" height="1100" alt="">
+    <canvas id="scene" role="img" aria-label="3D building. Each floor shows one module that Miran works on."></canvas>
+    <nav class="lift" id="lift" aria-label="Floors">
+      <a href="#floor-1" data-steps="1" aria-label="Roof">R</a>
+      <a href="#floor-2" data-steps="2" aria-label="Floor 4">4</a>
+      <a href="#floor-3" data-steps="3" aria-label="Floor 3">3</a>
+      <a href="#floor-4" data-steps="4" aria-label="Floor 2">2</a>
+      <a href="#floor-5" data-steps="5 6" aria-label="Lobby">L</a>
+      <a href="#floor-7" data-steps="7" aria-label="Basement 1">B1</a>
+      <a href="#floor-8" data-steps="8" aria-label="Basement 2">B2</a>
+    </nav>
   </div>
-  <div class="map">
-    <svg id="plan" role="img" aria-label="Demo floor plan showing the shortest route between two rooms"></svg>
-    <form class="route" id="route" autocomplete="off">
-      <label>From <select id="from"></select></label>
-      <label>To <select id="to"></select></label>
-      <label class="check"><input type="checkbox" id="closed"> Close the west passage</label>
-    </form>
-    <p class="result" id="result" aria-live="polite"></p>
-    <p class="note">Demo floor plan. Your browser finds the shortest route with Dijkstra's algorithm. Tap a room to go there.</p>
+  <div class="steps">
+    <div class="step hero">
+      <div class="intro">
+        <h1>Ashikur Rahman Miran</h1>
+        <p class="lead">Software engineer in Dhaka. I build multi-tenant SaaS products from database to browser, with .NET, ABP Framework and Angular.</p>
+        <p class="actions">
+          <a class="btn" href="Ashikur_Rahman_Miran_CV.pdf" download>Download CV</a>
+          <a class="btn line" href="#floor-1">See my work</a>
+        </p>
+      </div>
+    </div>
+    <div class="step" id="floor-1">
+      <article class="plate">
+        <p class="level">Roof</p>
+        <h2>Building environment</h2>
+        <p>Indoor and outdoor comfort data from building management systems, with sensors mapped to real spaces.</p>
+        <p class="team">I build these modules with my team at Wafi Solutions, on one property and workplace management platform.</p>
+      </article>
+    </div>
+    <div class="step" id="floor-2">
+      <article class="plate">
+        <p class="level">Floor 4</p>
+        <h2>Indoor navigation</h2>
+        <p>A map editor and 3D floor maps with door-to-door routes for web, phone and kiosk.</p>
+      </article>
+    </div>
+    <div class="step" id="floor-3">
+      <article class="plate">
+        <p class="level">Floor 3</p>
+        <h2>Events and bookings</h2>
+        <p>Event listings, registrations with approvals and waitlists, and room and amenity booking.</p>
+      </article>
+    </div>
+    <div class="step" id="floor-4">
+      <article class="plate">
+        <p class="level">Floor 2</p>
+        <h2>Notifications</h2>
+        <p>Email, WhatsApp and push channels, with settings inherited from platform to client level.</p>
+      </article>
+    </div>
+    <div class="step" id="floor-5">
+      <article class="plate">
+        <p class="level">Lobby</p>
+        <h2>Visitor management</h2>
+        <p>Visit requests, multi-stage approvals, check-in and QR passes on web, mobile and kiosk.</p>
+      </article>
+    </div>
+    <div class="step" id="floor-6">
+      <article class="plate">
+        <p class="level">Lobby</p>
+        <h2>Mobile and kiosk APIs</h2>
+        <p>REST APIs for the mobile app and lobby kiosks, with a QR hand-off from kiosk to phone.</p>
+      </article>
+    </div>
+    <div class="step" id="floor-7">
+      <article class="plate">
+        <p class="level">Basement 1</p>
+        <h2>Parking</h2>
+        <p>Bay allocation, visitor bookings, rules and violations, with adapters for external parking systems.</p>
+      </article>
+    </div>
+    <div class="step" id="floor-8">
+      <article class="plate">
+        <p class="level">Basement 2</p>
+        <h2>Access and tenancy</h2>
+        <p>Sign-in with OpenID Connect, role-based permissions, and data kept separate for every tenant.</p>
+      </article>
+    </div>
   </div>
-</section>
-
-<section class="band white" id="work">
-  <h2>What I work on now</h2>
-  <p class="sub">At Wafi Solutions I build a property and workplace management platform with my team. One API serves the web, mobile and kiosk apps.</p>
-  <ul class="signs" id="signs"></ul>
 </section>
 
 <section class="band black" id="speed">
   <h2>Making slow screens fast</h2>
   <p class="sub">Results from my performance work on the platform. Shorter bars are better.</p>
+  <button class="btn" id="race" type="button">Run it again</button>
   <div class="bars" id="bars"></div>
   <p class="note">Server response times on test environments. The list page was tested with about 1 million records and message search with about 920,000 messages.</p>
+</section>
+
+<section class="band yellow" id="find">
+  <div class="finder">
+    <div>
+      <h2>Try the route finder</h2>
+      <p class="sub">Pick two rooms, or tap a room on the map. Close the west passage and the route changes.</p>
+      <form class="route" id="route" autocomplete="off">
+        <label>From <select id="from"></select></label>
+        <label>To <select id="to"></select></label>
+        <label class="check"><input type="checkbox" id="closed"> Close the west passage</label>
+      </form>
+      <p class="result" id="result" aria-live="polite"></p>
+      <p class="note">Demo floor plan. Your browser finds the shortest route with Dijkstra's algorithm.</p>
+    </div>
+    <div class="map"><svg id="plan" role="img" aria-label="Demo floor plan showing the shortest route between two rooms"></svg></div>
+  </div>
 </section>
 
 <section class="band white" id="skills">
@@ -67,7 +143,7 @@
   <dl class="skills" id="skillList"></dl>
 </section>
 
-<section class="band yellow" id="about">
+<section class="band white" id="about">
   <div class="about">
     <img src="image/miran.jpg" width="640" height="768" alt="Portrait of Ashikur Rahman Miran" loading="lazy">
     <div>
@@ -115,6 +191,6 @@
 </main>
 
 <footer class="band foot"><p>Ashikur Rahman Miran, Dhaka, Bangladesh</p><a href="#home">Back to top</a></footer>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

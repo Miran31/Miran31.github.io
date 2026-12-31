@@ -1,18 +1,6 @@
 const $ = id => document.getElementById(id);
 
 /* ---------- Page content ---------- */
-const work = [
-  ['Indoor navigation', 'A map editor and 3D floor maps with door-to-door routes for web, phone and kiosk.', 'M5 19a2 2 0 1 0 0-.1M19 5a2 2 0 1 0 0 .1M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7'],
-  ['Parking', 'Bay allocation, visitor bookings, rules and violations, with adapters for external parking systems.', 'M3 16v-4l2.5-6h13L21 12v4zM3 12h18M6 16v3M18 16v3M7 14h1M16 14h1'],
-  ['Visitor management', 'Visit requests, multi-stage approvals, check-in and QR passes on web, mobile and kiosk.', 'M5 3h14v18H5zM10 3v2h4V3M12 13a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 18c.5-2 2-3 4-3s3.500 1 4 3'],
-  ['Events and bookings', 'Event listings, registrations with approvals and waitlists, and room and amenity booking.', 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 15l2.500 2.500L16 13'],
-  ['Notifications', 'Email, WhatsApp and push channels, with settings inherited from platform to client level.', 'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4'],
-  ['Mobile and kiosk APIs', 'REST APIs for the mobile app and lobby kiosks, with a QR hand-off from kiosk to phone.', 'M7 2h10v20H7zM11 19h2M10 7h4v4h-4z'],
-  ['Building environment', 'Indoor and outdoor comfort data from building management systems, with sensor mapping.', 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0M12 9v8M18 5h3M18 9h3'],
-  ['Access and tenancy', 'Sign-in with OpenID Connect, role-based permissions, and data kept separate for every tenant.', 'M8 16a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9M12.500 11.500H21v4M17 11.500v3']
-];
-$('signs').innerHTML = work.map(([t, d, p]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><h3>${t}</h3><p>${d}</p></li>`).join('');
-
 const speed = [
   ['Login page', 280, 38, '280 ms', '38 ms'],
   ['App startup configuration', 274, 25, '274 ms', '25 ms'],
@@ -20,6 +8,44 @@ const speed = [
   ['Message search', 2, .16, '2 s', '0.16 s']
 ];
 $('bars').innerHTML = speed.map(([t, a, b, la, lb]) => `<div><h3>${t}</h3><div class="bar"><span>Before</span><i></i><b>${la}</b></div><div class="bar after"><span>After</span><i style="width:${b / a * 100}%"></i><b>${lb}</b></div></div>`).join('');
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+function race() {
+  if (still.matches) return;
+  document.querySelectorAll('.bar i').forEach((bar, i) => {
+    const row = speed[i >> 1], time = i % 2 ? row[2] / row[1] : 1;
+    bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: time * 2200, easing: 'linear' });
+  });
+}
+$('race').addEventListener('click', race);
+const raceWatch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { race(); raceWatch.disconnect(); } }, { threshold: .4 });
+raceWatch.observe($('bars'));
+
+/* ---------- 3D building ---------- */
+const steps = [...document.querySelectorAll('.step')], liftLinks = [...$('lift').children];
+/* Scroll position as a step number: a step is reached when its text is in the middle of the stage */
+function currentStep() {
+  const phone = innerWidth < 820, line = phone ? innerHeight - 20 : innerHeight / 2 + 32;
+  const marks = steps.map((s, i) => { const r = s.getBoundingClientRect(); return i === 0 ? 0 : (phone ? r.bottom - 20 : r.top + r.height / 2) - line; });
+  const y = scrollY; let at = 0;
+  marks[0] = -y;
+  while (at < marks.length - 1 && marks[at + 1] <= 0) at++;
+  if (at === marks.length - 1) return at;
+  return at + Math.min(1, Math.max(0, -marks[at] / (marks[at + 1] - marks[at])));
+}
+function showLift() {
+  const n = String(Math.round(currentStep()));
+  $('lift').classList.toggle('on', n !== '0');
+  for (const a of liftLinks) a.dataset.steps.split(' ').includes(n) ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current');
+}
+addEventListener('scroll', showLift, { passive: true }); addEventListener('resize', showLift); showLift();
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#floor-"]'); if (!link) return;
+  const s = document.querySelector(link.hash).getBoundingClientRect(); e.preventDefault();
+  const top = innerWidth < 820 ? s.bottom - innerHeight : s.top + s.height / 2 - innerHeight / 2 - 32;
+  scrollTo({ top: scrollY + top + 1, behavior: still.matches ? 'auto' : 'smooth' });
+});
+import('./scene.js').then(m => { window.building = m.start($('scene'), currentStep); $('stage').classList.add('live'); }).catch(e => console.warn('3D view is not available', e));
 
 const skills = {
   'Programming': 'C#, TypeScript, JavaScript, SQL, Python, C++',
@@ -100,7 +126,7 @@ function draw(animate) {
   const metres = Math.round(length * .8);
   $('result').textContent = from.value === to.value ? 'You are already there.' : `${from.value} to ${to.value}: ${metres} m, about ${Math.max(1, Math.round(metres / 78))} min walk`;
   const p = plan.querySelector('.path');
-  if (animate && p.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (animate && p.animate && !still.matches) {
     const l = p.getTotalLength() || 1;
     p.animate([{ strokeDasharray: `${l} ${l}`, strokeDashoffset: l }, { strokeDasharray: `${l} ${l}`, strokeDashoffset: 0 }], { duration: 900, easing: 'ease-out' });
   }
