@@ -21,37 +21,27 @@ $('race').addEventListener('click', race);
 const raceWatch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { race(); raceWatch.disconnect(); } }, { threshold: .4 });
 raceWatch.observe($('bars'));
 
-/* ---------- 3D system ---------- */
-const steps = [...document.querySelectorAll('.step')], railLinks = [...$('rail').children];
-/* Scroll position as a step number: a step is reached when its text is in the middle of the stage */
-function currentStep() {
-  const phone = innerWidth < 820, line = phone ? innerHeight - 20 : innerHeight / 2 + 32;
-  const marks = steps.map((s, i) => { const r = s.getBoundingClientRect(); return i === 0 ? 0 : (phone ? r.bottom - 20 : r.top + r.height / 2) - line; });
-  const y = scrollY; let at = 0;
-  marks[0] = -y;
-  while (at < marks.length - 1 && marks[at + 1] <= 0) at++;
-  if (at === marks.length - 1) return at;
-  return at + Math.min(1, Math.max(0, -marks[at] / (marks[at + 1] - marks[at])));
+/* ---------- 3D system: the buttons choose a layer, 0 is the overview ---------- */
+let layer = 0;
+const currentStep = () => layer;
+function go(n, focus) {
+  layer = n;
+  for (const el of $('copy').children) el.hidden = +el.dataset.step !== n;
+  for (const b of $('rail').children) b.setAttribute('aria-pressed', +b.dataset.go === n);
+  $('home').classList.toggle('open', n > 0);
+  const on = $('rail').children[n - 1];
+  if (on) $('rail').scrollTo({ left: on.offsetLeft - $('rail').clientWidth / 2 + on.offsetWidth / 2, behavior: still.matches ? 'auto' : 'smooth' });
+  if (focus) (n ? $('copy').children[n].querySelector('.btn') : $('rail').children[0]).focus({ preventScroll: true });
 }
-function showRail() {
-  const n = String(Math.round(currentStep()));
-  $('rail').classList.toggle('on', n !== '0');
-  for (const a of railLinks) a.dataset.step === n ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current');
-}
-addEventListener('scroll', showRail, { passive: true }); addEventListener('resize', showRail); showRail();
-document.addEventListener('click', e => {
-  const link = e.target.closest('a[href^="#layer-"]'); if (!link) return;
-  const s = document.querySelector(link.hash).getBoundingClientRect(); e.preventDefault();
-  const top = innerWidth < 820 ? s.bottom - innerHeight : s.top + s.height / 2 - innerHeight / 2 - 32;
-  scrollTo({ top: scrollY + top + 1, behavior: still.matches ? 'auto' : 'smooth' });
-});
+$('home').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go, !b.closest('.rail')); });
+$('home').addEventListener('keydown', e => { if (e.key === 'Escape' && layer) go(0, true); });
 const fonts = Promise.race([document.fonts.load('600 72px Archivo'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
-Promise.all([import('./scene.js?v=3'), fonts]).then(([m]) => m).then(m => { window.system = m.start($('scene'), currentStep); $('stage').classList.add('live'); }).catch(e => console.warn('3D view is not available', e));
+Promise.all([import('./scene.js?v=4'), fonts]).then(([m]) => m).then(m => { window.system = m.start($('scene'), currentStep); $('home').classList.add('live'); }).catch(e => console.warn('3D view is not available', e));
 
 const skills = {
   'Languages': 'C#, TypeScript, JavaScript, SQL, Python, C++',
   'Backend': 'ASP.NET Core, .NET 10, ABP Framework, Entity Framework Core, REST API design, SignalR, RabbitMQ, Hangfire',
-  'Frontend': 'Angular 21, RxJS, three.js (WebGL), HTML5, SCSS, Bootstrap, localization and RTL',
+  'Frontend': 'Angular 21, Blazor, RxJS, three.js (WebGL), HTML5, SCSS, Bootstrap, localization and RTL',
   'Architecture': 'Domain-Driven Design, modular monolith, multi-tenancy, event-driven design, adapter pattern, SOLID',
   'Data and performance': 'PostgreSQL, SQL Server, MySQL, Redis, index design, query tuning, multi-level caching, concurrency control',
   'Security': 'OAuth 2.0, OpenID Connect, role-based and permission-based access control, tenant data isolation, rate limiting',
@@ -119,7 +109,7 @@ function draw(animate) {
   const line = pts(path), [sx, sy] = iso(...path[0]), [ex, ey] = iso(...path.at(-1));
   const goal = rooms.find(r => r[0] === to.value), [px, cy] = iso(goal[1] + goal[3] / 2, goal[2] + goal[4] / 2, HIGH), py = cy - size * .6;
   const bar = closed.checked ? `<polygon points="${pts([[35, 38, 5], [45, 38, 5], [45, 38, 1], [35, 38, 1]])}" fill="#e4002b"/>` : '';
-  plan.innerHTML = `<polygon points="${pts([[a + 5, c + 5, -5], [b + 5, c + 5, -5], [b + 5, a + 5, -5], [a + 5, a + 5, -5]])}" fill="#d8430f"/>
+  plan.innerHTML = `<polygon points="${pts([[a + 5, c + 5, -5], [b + 5, c + 5, -5], [b + 5, a + 5, -5], [a + 5, a + 5, -5]])}" fill="#cfcfcb"/>
     <polygon points="${pts([[a, c], [b, c], [b, c, -3], [a, c, -3]])}" fill="#3a3a3a"/><polygon points="${pts([[b, a], [b, c], [b, c, -3], [b, a, -3]])}" fill="#000"/>
     <polygon points="${pts([[a, a], [b, a], [b, c], [a, c]])}" fill="#141414"/>${rooms.map(box).join('')}${bar}
     <polyline class="path" points="${line}"/><circle cx="${sx}" cy="${sy}" r="2.200" fill="#c3c7ff" stroke="#141414" stroke-width=".8"/>

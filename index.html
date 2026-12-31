@@ -12,15 +12,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&family=JetBrains+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<a class="skip" href="#layer-1">Skip to content</a>
+<a class="skip" href="#experience">Skip to content</a>
 
 <header class="band top">
   <a class="brand" href="#home"><img src="image/avatar.jpg" width="40" height="40" alt=""> Miran</a>
   <nav aria-label="Main">
-    <a href="#layer-1">System</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
     <a href="#cases">Case studies</a>
     <a href="#skills">Skills</a>
     <a href="#about">About</a>
@@ -29,100 +30,180 @@
 </header>
 
 <main>
-<section class="story" id="home">
-  <div class="stage" id="stage">
-    <img id="poster" src="image/system.webp" width="1100" height="1100" alt="">
-    <canvas id="scene" role="img" aria-label="3D model of a software system with seven layers, from clients to delivery"></canvas>
-    <nav class="rail" id="rail" aria-label="System layers">
-      <a href="#layer-1" data-step="1">Clients</a>
-      <a href="#layer-2" data-step="2">Identity</a>
-      <a href="#layer-3" data-step="3">Domain</a>
-      <a href="#layer-4" data-step="4">Cache</a>
-      <a href="#layer-5" data-step="5">Data</a>
-      <a href="#layer-6" data-step="6">Events</a>
-      <a href="#layer-7" data-step="7">Delivery</a>
-    </nav>
-  </div>
-  <div class="steps">
-    <div class="step hero">
-      <div class="intro">
-        <h1>Ashikur Rahman Miran</h1>
-        <p class="lead">Software engineer who designs and scales multi-tenant SaaS systems with .NET, Angular and PostgreSQL.</p>
-        <p class="actions">
-          <a class="btn" href="Ashikur_Rahman_Miran_CV.pdf" download>Download CV</a>
-          <a class="btn line" href="#layer-1">Follow a request</a>
-        </p>
-      </div>
+<section class="stage" id="home">
+  <img id="poster" src="image/system.webp" width="1100" height="1100" alt="">
+  <canvas id="scene" role="img" aria-label="3D model of a software system with seven layers, from clients to delivery"></canvas>
+  <div class="copy" id="copy">
+    <div class="intro" data-step="0">
+      <h1>Ashikur Rahman Miran</h1>
+      <p class="lead">Software Engineer at Wafi Solutions in Dhaka. I design and scale multi-tenant SaaS systems with .NET, Angular and PostgreSQL.</p>
+      <p class="actions">
+        <a class="btn" href="Ashikur_Rahman_Miran_CV.pdf" download>Download CV</a>
+        <a class="btn line" href="#projects">See projects</a>
+      </p>
+      <ul class="links">
+        <li><a href="https://github.com/Miran31">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/Miran12">LinkedIn</a></li>
+        <li><a href="mailto:armiran46@gmail.com">Email</a></li>
+      </ul>
     </div>
-    <div class="step" id="layer-1">
-      <article class="plate">
+    <article class="plate" data-step="1" hidden>
         <p class="level">Clients</p>
         <h2>One API, every screen</h2>
         <p>Web, kiosk and mobile share one contract. The Angular 21 client is typed end to end with proxies generated from the API, reactive with RxJS, and fully localized in English and right-to-left Arabic.</p>
         <ul class="tags"><li>Angular 21</li><li>RxJS</li><li>Generated proxies</li><li>RTL</li></ul>
-      </article>
-    </div>
-    <div class="step" id="layer-2">
-      <article class="plate">
+      <p class="actions"><button class="btn" type="button" data-go="2">Next layer</button><button class="btn line" type="button" data-go="0">Close</button></p>
+    </article>
+    <article class="plate" data-step="2" hidden>
         <p class="level">Identity</p>
         <h2>No request is trusted by default</h2>
         <p>Sign-in uses OAuth 2.0 and OpenID Connect. Permissions are checked on every operation, and EF Core global query filters isolate data at two levels, tenant and sub-tenant, so isolation does not depend on each query.</p>
         <ul class="tags"><li>OAuth 2.0</li><li>OpenID Connect</li><li>Two-level tenancy</li><li>Rate limiting</li></ul>
-      </article>
-    </div>
-    <div class="step" id="layer-3">
-      <article class="plate">
+      <p class="actions"><button class="btn" type="button" data-go="3">Next layer</button><button class="btn line" type="button" data-go="0">Close</button></p>
+    </article>
+    <article class="plate" data-step="3" hidden>
         <p class="level">Domain</p>
         <h2>A modular monolith with hard borders</h2>
         <p>Domain-Driven Design keeps 19 modules independent, each with its own domain model and contracts. External vendors sit behind adapters, so replacing one does not touch business rules.</p>
         <ul class="tags"><li>DDD</li><li>ABP Framework</li><li>Modular monolith</li><li>Adapters</li></ul>
-      </article>
-    </div>
-    <div class="step" id="layer-4">
-      <article class="plate">
+      <p class="actions"><button class="btn" type="button" data-go="4">Next layer</button><button class="btn line" type="button" data-go="0">Close</button></p>
+    </article>
+    <article class="plate" data-step="4" hidden>
         <p class="level">Cache</p>
         <h2>Repeat reads skip the database</h2>
         <p>An in-process layer sits in front of Redis. Responses carry ETags, so unchanged data returns an empty 304. Any write changes the key version, and clients hear about it over SignalR.</p>
         <ul class="tags"><li>Redis</li><li>ETag and 304</li><li>Versioned keys</li><li>Event-driven invalidation</li></ul>
-      </article>
-    </div>
-    <div class="step" id="layer-5">
-      <article class="plate">
+      <p class="actions"><button class="btn" type="button" data-go="5">Next layer</button><button class="btn line" type="button" data-go="0">Close</button></p>
+    </article>
+    <article class="plate" data-step="5" hidden>
         <p class="level">Data</p>
         <h2>Queries that hold at a million rows</h2>
         <p>Composite, partial and trigram indexes are matched to real sort orders and filters. Advisory locks keep parallel requests from claiming the same slot.</p>
         <ul class="tags"><li>PostgreSQL</li><li>EF Core</li><li>GIN and partial indexes</li><li>Advisory locks</li></ul>
-      </article>
-    </div>
-    <div class="step" id="layer-6">
-      <article class="plate">
+      <p class="actions"><button class="btn" type="button" data-go="6">Next layer</button><button class="btn line" type="button" data-go="0">Close</button></p>
+    </article>
+    <article class="plate" data-step="6" hidden>
         <p class="level">Events</p>
         <h2>Slow work leaves the request</h2>
         <p>Background jobs, vendor calls and live updates run outside the request. Distributed locks make sure that two hosts never do the same job twice at once.</p>
         <ul class="tags"><li>RabbitMQ</li><li>Hangfire</li><li>SignalR</li><li>Distributed locks</li></ul>
-      </article>
-    </div>
-    <div class="step" id="layer-7">
-      <article class="plate">
+      <p class="actions"><button class="btn" type="button" data-go="7">Next layer</button><button class="btn line" type="button" data-go="0">Close</button></p>
+    </article>
+    <article class="plate" data-step="7" hidden>
         <p class="level">Delivery</p>
         <h2>Only what changed gets rebuilt</h2>
         <p>The pipeline detects changed services, builds their images and deploys them. A suite of more than 10,000 backend and Angular tests guards the codebase.</p>
         <ul class="tags"><li>Docker</li><li>Helm</li><li>GitHub Actions</li><li>xUnit</li></ul>
-      </article>
-    </div>
+      <p class="actions"><button class="btn" type="button" data-go="1">First layer</button><button class="btn line" type="button" data-go="0">Close</button></p>
+    </article>
+  </div>
+  <div class="rail" id="rail" role="group" aria-label="Explore the system layers">
+      <button type="button" data-go="1" aria-pressed="false">Clients</button>
+      <button type="button" data-go="2" aria-pressed="false">Identity</button>
+      <button type="button" data-go="3" aria-pressed="false">Domain</button>
+      <button type="button" data-go="4" aria-pressed="false">Cache</button>
+      <button type="button" data-go="5" aria-pressed="false">Data</button>
+      <button type="button" data-go="6" aria-pressed="false">Events</button>
+      <button type="button" data-go="7" aria-pressed="false">Delivery</button>
   </div>
 </section>
 
-<section class="band white" id="speed">
-  <h2>Measured, not guessed</h2>
-  <p class="sub">Server response times before and after my optimization work. Shorter bars are better.</p>
-  <button class="btn line" id="race" type="button">Run it again</button>
+<section class="band white" id="experience">
+  <h2>Experience</h2>
+  <p class="role"><b>Software Engineer, Wafi Solutions</b>, Dhaka. December 2024 to present, joined as Jr. Software Engineer. I have worked on four products.</p>
+  <article class="job">
+    <div>
+      <h3>Smart building SaaS platform</h3>
+      <p class="muted">July 2026 to present</p>
+      <ul class="tags"><li>.NET 10</li><li>Angular 21</li><li>PostgreSQL</li><li>Redis</li><li>SignalR</li><li>Docker</li></ul>
+    </div>
+    <ul class="did">
+      <li><b>Architecture.</b> A modular monolith with Domain-Driven Design. 19 modules share one REST API for web, mobile and kiosk clients.</li>
+      <li><b>Performance.</b> Designed a multi-level cache (in-process and Redis) with event-driven invalidation, and tuned PostgreSQL for tables of up to 1 million rows.</li>
+      <li><b>Data integrity.</b> Prevented double bookings under parallel requests with PostgreSQL advisory locks, and isolated tenant and sub-tenant data with global query filters.</li>
+      <li><b>Delivery.</b> Maintain Docker, Helm and GitHub Actions pipelines that rebuild only the services that changed.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <div>
+      <h3>Hotel property management system</h3>
+      <p class="muted">May 2025 to October 2026</p>
+      <ul class="tags"><li>.NET 9</li><li>Angular 19</li><li>PostgreSQL</li><li>RabbitMQ</li><li>Hangfire</li><li>QuestPDF</li></ul>
+    </div>
+    <ul class="did">
+      <li><b>Messaging.</b> Built the notification engine for email, WhatsApp, mobile push and in-app messages, with duplicate protection, automatic retries and a delivery log.</li>
+      <li><b>Billing.</b> Built corporate ledgers with credit limits, and the contract logic that recalculates prices when a guest changes room or dates.</li>
+      <li><b>Automation.</b> Built scheduled jobs for no-shows, daily summaries and invoice PDFs, and supported the system in production.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <div>
+      <h3>Visitor management system</h3>
+      <p class="muted">November 2025</p>
+      <ul class="tags"><li>.NET 9</li><li>Blazor</li><li>SQL Server</li></ul>
+    </div>
+    <ul class="did">
+      <li><b>Self-registration.</b> Built a step-by-step registration flow for visitors, where required fields and documents are set by configuration.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <div>
+      <h3>Workplace management platform</h3>
+      <p class="muted">December 2024 to January 2025</p>
+      <ul class="tags"><li>.NET 8</li><li>ABP Framework</li><li>SQL Server</li></ul>
+    </div>
+    <ul class="did">
+      <li><b>Features.</b> Contributed to booking approvals, visitor records, catering orders and Active Directory user management.</li>
+    </ul>
+  </article>
+  <h3 class="measured">Smart building platform: response times before and after my work</h3>
   <div class="bars" id="bars"></div>
-  <p class="note">Measured on test environments. The list page used about 1 million records and message search about 920,000 messages.</p>
+  <p class="note">Server times measured on test environments. The list page used about 1 million records and message search about 920,000 messages. <button class="again" id="race" type="button">Play again</button></p>
+</section>
+
+<section class="band pale" id="projects">
+  <h2>Projects</h2>
+  <p class="sub">Personal projects from my own GitHub. My work at Wafi Solutions belongs to the company, so I describe it in the case studies without private details.</p>
+  <article class="project">
+    <figure><img src="image/devtrack.webp" width="1200" height="792" alt="Weekly activity report made by DevTrack, with active time, commits and a breakdown by project" loading="lazy"><figcaption>A weekly report made by the app, with demo data</figcaption></figure>
+    <div>
+      <h3>DevTrack</h3>
+      <p>A Windows app that shows where coding time really goes. It watches Git repositories, separates active time from idle time, and creates reports in PDF, Excel and CSV. All data stays on the computer.</p>
+      <p>The code follows Clean Architecture, and tests enforce the dependency rule. More than 110 tests cover it, including PostgreSQL tests that run in containers.</p>
+      <ul class="tags"><li>.NET 10</li><li>WPF</li><li>EF Core</li><li>PostgreSQL</li><li>LibGit2Sharp</li><li>QuestPDF</li></ul>
+      <p class="muted">Private repository</p>
+    </div>
+  </article>
+  <article class="project">
+    <figure><img src="image/loadtest.webp" width="1200" height="792" alt="Comparison report from the load test console, showing which APIs became faster between two runs" loading="lazy"><figcaption>A comparison of two runs against a demo API</figcaption></figure>
+    <div>
+      <h3>API Load Test Console</h3>
+      <p>A local web console for k6. It reads an OpenAPI document, tests every GET endpoint with virtual users, and compares any two runs to show which APIs became faster or slower.</p>
+      <p>It has no npm dependencies. Logins are stored outside the project and never reach the logs. An end-to-end test runs the real k6 against a mock API.</p>
+      <ul class="tags"><li>Node.js</li><li>JavaScript</li><li>k6</li><li>OpenAPI</li><li>OAuth 2.0</li></ul>
+      <p class="muted">Private repository</p>
+    </div>
+  </article>
+  <article class="project" id="find">
+    <div class="map"><svg id="plan" role="img" aria-label="Demo floor plan showing the shortest route between two rooms"></svg></div>
+    <div>
+      <h3>Indoor Route Finder</h3>
+      <p>A live demo of Dijkstra's algorithm, written in plain JavaScript and SVG. Pick two rooms, or tap one on the map. Close the west passage to force a new route.</p>
+      <form class="route" id="route" autocomplete="off">
+        <label>From <select id="from"></select></label>
+        <label>To <select id="to"></select></label>
+        <label class="check"><input type="checkbox" id="closed"> Close the west passage</label>
+      </form>
+      <p class="result" id="result" aria-live="polite"></p>
+      <ul class="tags"><li>JavaScript</li><li>SVG</li><li>Graph algorithms</li></ul>
+      <p><a href="https://github.com/Miran31/Miran31.github.io">Source code on GitHub</a></p>
+    </div>
+  </article>
 </section>
 
 <section class="band ink" id="cases">
-  <h2>Three problems, and how I solved them</h2>
+  <h2>Case studies</h2>
+  <p class="sub">Four problems from my work, and how I solved them.</p>
   <article class="case">
     <div>
       <h3>Fast reads that never go stale</h3>
@@ -176,24 +257,25 @@ WHERE resource_id = @id
 INSERT INTO bookings ...;
 COMMIT;</code></pre>
   </article>
-  <p class="note">The code samples are simplified examples of the technique, not production code.</p>
-</section>
-
-<section class="band hot" id="find">
-  <div class="finder">
+  <article class="case">
     <div>
-      <h2>Dijkstra, live in your browser</h2>
-      <p class="sub">Pick two rooms or tap one on the map. Close the west passage, and the graph is solved again.</p>
-      <form class="route" id="route" autocomplete="off">
-        <label>From <select id="from"></select></label>
-        <label>To <select id="to"></select></label>
-        <label class="check"><input type="checkbox" id="closed"> Close the west passage</label>
-      </form>
-      <p class="result" id="result" aria-live="polite"></p>
-      <p class="note">Demo floor plan.</p>
+      <h3>One event, one message</h3>
+      <p><b>Problem.</b> In the hotel system, jobs can run twice and providers can fail. A guest should never get the same message twice, but a failed message still has to go out.</p>
+      <p><b>Approach.</b> Each message gets a key built from its type, booking, recipient and time window, and the database accepts each key only once. Failed jobs run again after a longer delay each time, up to three attempts.</p>
+      <p><b>Result.</b> Duplicates are dropped, and hotel staff can see for every recipient and channel whether a message was sent, failed or skipped, and why.</p>
     </div>
-    <div class="map"><svg id="plan" role="img" aria-label="Demo floor plan showing the shortest route between two rooms"></svg></div>
-  </div>
+    <pre tabindex="0"><code>var key = $"{type}:{bookingId}:{recipient}:{hour}";
+if (await messages.IsDuplicateAsync(key)) return;
+await messages.CreateAsync(key, request);
+
+foreach (var channel in enabledChannels)
+{
+    var result = await channel.SendAsync(message);
+    await deliveryLog.SaveAsync(
+        recipient, channel, result.Status, result.Reason);
+}</code></pre>
+  </article>
+  <p class="note">The code samples are simplified examples of the technique, not production code.</p>
 </section>
 
 <section class="band white" id="skills">
@@ -206,7 +288,7 @@ COMMIT;</code></pre>
     <img src="image/miran.jpg" width="864" height="1092" alt="Portrait of Ashikur Rahman Miran" loading="lazy">
     <div>
       <h2>About</h2>
-      <p>I am a Software Engineer at Wafi Solutions in Dhaka. I joined in December 2024 as a Jr. Software Engineer, and I work across architecture, backend, frontend and deployment on a multi-tenant SaaS platform.</p>
+      <p>I am a Software Engineer at Wafi Solutions in Dhaka. I joined in December 2024 as a Jr. Software Engineer, and I work across architecture, backend, frontend and deployment. My products cover smart buildings, hotels, visitor management and workplaces.</p>
       <p>My background is competitive programming, so I treat performance and correctness as part of the design, not as a later step.</p>
       <dl class="facts">
         <div><dt>1,600+</dt><dd>problems solved on online judges</dd></div>
@@ -249,6 +331,6 @@ COMMIT;</code></pre>
 </main>
 
 <footer class="band foot"><p>Ashikur Rahman Miran, Dhaka, Bangladesh</p><a href="#home">Back to top</a></footer>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

@@ -174,14 +174,14 @@ export function start(canvas, getStep) {
   });
 
   const hemi = new THREE.HemisphereLight('#dfe4ff', '#3a3430', 1.15), key = new THREE.DirectionalLight('#fff4e8', 2.5), rim = new THREE.DirectionalLight('#8f9bff', 1.3), warm = new THREE.PointLight('#ffb48a', 14, 18, 1.6);
-  key.castShadow = true; key.shadow.mapSize.setScalar(innerWidth < 820 ? 1024 : 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5;
+  key.castShadow = true; key.shadow.mapSize.setScalar(innerWidth < 900 ? 1024 : 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5;
   Object.assign(key.shadow.camera, { left: -10, right: 10, top: 12, bottom: -12, near: 1, far: 60 }); scene.add(hemi, key, key.target, rim, rim.target, warm);
 
   let width = 0, height = 0, narrow = false, step = getStep(), px = 0, py = 0, mx = 0, my = 0, seen = true, before = 0, clock = 1.2;
   const look = new THREE.Vector3();
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || (w === width && h === height)) return;
-    width = w; height = h; narrow = w < 820; renderer.setPixelRatio(Math.min(devicePixelRatio, narrow ? 1.6 : 1.75)); renderer.setSize(w, h, false); camera.aspect = w / h;
+    width = w; height = h; narrow = w < 900; renderer.setPixelRatio(Math.min(devicePixelRatio, narrow ? 1.6 : 1.75)); renderer.setSize(w, h, false); camera.aspect = w / h;
   }
   function frame(now) {
     const dt = Math.min(.05, (now - before) / 1000 || 0); before = now; if (!calm.matches) clock += dt; resize();
@@ -195,9 +195,9 @@ export function start(canvas, getStep) {
     look.set(.1, y, 0); warm.position.set(1, y + 2.6, 2); key.position.set(5, y + 18, 11); key.target.position.set(0, y - 1, 0); rim.position.set(-10, y + 7, -9); rim.target.position.set(0, y, 0);
     px = mix(px, mx, 1 - Math.exp(-dt * 4)); py = mix(py, my, 1 - Math.exp(-dt * 4));
     const rad = THREE.MathUtils.degToRad, az = rad(v('az') + (calm.matches ? 0 : Math.sin(clock * .3) * 7 * all) + px * 8), el = rad(v('el') - py * 5), top = smooth(step, 0, .8);
-    const tan = Math.tan(rad(camera.fov / 2)), fitW = narrow ? .95 : .52, fitH = narrow ? .54 : .94, dist = Math.max(v('w') / (2 * tan * camera.aspect * fitW), v('h') / (2 * tan * fitH));
+    const tan = Math.tan(rad(camera.fov / 2)), fitW = narrow ? .95 : .52, fitH = narrow ? mix(.44, .54, top) : .94, dist = Math.max(v('w') / (2 * tan * camera.aspect * fitW), v('h') / (2 * tan * fitH));
     camera.position.set(look.x + Math.sin(az) * Math.cos(el) * dist, look.y + Math.sin(el) * dist, look.z + Math.cos(az) * Math.cos(el) * dist); camera.lookAt(look);
-    camera.setViewOffset(width, height, narrow ? 0 : -width * mix(.17, .135, top), height * (narrow ? mix(-.2, .17, top) : .05 * top), width, height); renderer.render(scene, camera);
+    camera.setViewOffset(width, height, narrow ? 0 : -width * mix(.17, .135, top), height * (narrow ? mix(-.2, .23, top) : .05 * top), width, height); renderer.render(scene, camera);
   }
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
   const run = () => renderer.setAnimationLoop(seen && !document.hidden ? frame : null);
